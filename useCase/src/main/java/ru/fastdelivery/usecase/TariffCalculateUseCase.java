@@ -21,6 +21,14 @@ public class TariffCalculateUseCase {
                 .max(minimalPrice);
     }
 
+    public Price calcByVolume(Shipment shipment) {
+        var volumeAllPackages = shipment.volumeAllPackages();
+        return weightPriceProvider
+                .costPerCbm()
+                .multiply(volumeAllPackages)
+                .max(calc(shipment));
+    }
+
     public Price minimalPrice() {
         return weightPriceProvider.minimalPrice();
     }

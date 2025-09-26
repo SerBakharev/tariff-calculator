@@ -3,5 +3,6 @@ currency:
     - "RUB"
 cost:
   rub:
-    perKg: 400
-    minimal: 350
+    perKg: 200
+    minimal: 500
+    perCbm: 10000
