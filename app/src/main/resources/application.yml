@@ -6,3 +6,8 @@ cost:
     perKg: 200
     minimal: 500
     perCbm: 10000
+    minLatitude: 45
+    maxLatitude: 65
+    minLongitude: 30
+    maxLongitude: 96
+    baseDistance: 450

@@ -19,6 +19,11 @@ public class PricesRublesProperties implements WeightPriceProvider {
     private BigDecimal perKg;
     private BigDecimal minimal;
     private BigDecimal perCbm;
+    private BigDecimal minLatitude;
+    private BigDecimal maxLatitude;
+    private BigDecimal minLongitude;
+    private BigDecimal maxLongitude;
+    private BigDecimal baseDistance;
 
     @Autowired
     private CurrencyFactory currencyFactory;
@@ -36,5 +41,30 @@ public class PricesRublesProperties implements WeightPriceProvider {
     @Override
     public Price minimalPrice() {
         return new Price(minimal, currencyFactory.create("RUB"));
+    }
+
+    @Override
+    public BigDecimal minLatitude() {
+        return minLatitude;
+    }
+
+    @Override
+    public BigDecimal maxLatitude() {
+        return maxLatitude;
+    }
+
+    @Override
+    public BigDecimal minLongitude() {
+        return minLongitude;
+    }
+
+    @Override
+    public BigDecimal maxLongitude() {
+        return maxLongitude;
+    }
+
+    @Override
+    public BigDecimal baseDistance() {
+        return baseDistance;
     }
 }

@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import ru.fastdelivery.domain.common.coordinats.Coordinate;
+import ru.fastdelivery.domain.common.coordinats.Station;
 import ru.fastdelivery.domain.common.currency.CurrencyFactory;
 import ru.fastdelivery.domain.common.dimensions.Length;
 import ru.fastdelivery.domain.common.weight.Weight;
@@ -17,6 +19,7 @@ import ru.fastdelivery.domain.delivery.pack.Pack;
 import ru.fastdelivery.domain.delivery.shipment.Shipment;
 import ru.fastdelivery.presentation.api.request.CalculatePackagesRequest;
 import ru.fastdelivery.presentation.api.request.CargoPackage;
+import ru.fastdelivery.presentation.api.request.CargoStation;
 import ru.fastdelivery.presentation.api.response.CalculatePackagesResponse;
 import ru.fastdelivery.usecase.TariffCalculateUseCase;
 
@@ -51,9 +54,13 @@ public class CalculateController {
         for (CargoPackage pack :requestPacks) {
             fullyPacks.add(new Pack (new Weight(pack.weight()), new Length(pack.length()), new Length(pack.width()), new Length(pack.height())));
         }
+        CargoStation requestDeparture = request.departure();
+        CargoStation requestDestination = request.destination();
+        Station departure = new Station(new Coordinate(requestDeparture.latitude()), new Coordinate(requestDeparture.longitude()));
+        Station destination = new Station(new Coordinate(requestDestination.latitude()), new Coordinate(requestDestination.longitude()));
 
-        var shipment = new Shipment(fullyPacks, currencyFactory.create(request.currencyCode()));
-        var totalPrice = tariffCalculateUseCase.calcByVolume(shipment);
+        var shipment = new Shipment(fullyPacks, currencyFactory.create(request.currencyCode()), departure, destination);
+        var totalPrice = tariffCalculateUseCase.calcByDistance(shipment);
 
         var minimalPrice = tariffCalculateUseCase.minimalPrice();
         return new CalculatePackagesResponse(totalPrice, minimalPrice);
